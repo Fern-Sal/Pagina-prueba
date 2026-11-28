@@ -15,11 +15,12 @@
   <!-- ENCABEZADO -->
   <header class="header">
     <div class="contenedor header__interior">
-      <a href="#inicio" class="logo">Andes <span>Frenos y Suspensión</span></a>
+      <a href="#inicio" class="logo"><img src="Logo1.png" alt="Andes Frenos y Suspensión"></a>
       <button class="menu-boton" id="menuBoton" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <nav class="nav" id="nav">
         <a href="#servicios">Servicios</a>
         <a href="#proceso">Cómo trabajamos</a>
+        <a href="#marcas">Marcas</a>
         <a href="#precios">Precios</a>
         <a href="#faq">Preguntas</a>
         <a href="#contacto" class="boton boton--chico">Agendar hora</a>
@@ -30,7 +31,21 @@
   <main>
 
     <!-- PORTADA -->
-    <section class="hero" id="inicio">
+    <!-- Para cambiar de modo: hero--carrusel (imágenes) o hero--video (video de fondo) -->
+    <section class="hero hero--video" id="inicio">
+
+      <!-- Fondo A: carrusel de imágenes -->
+      <div class="hero__slides" aria-hidden="true">
+        <div class="slide slide--1 activa"></div>
+        <div class="slide slide--2"></div>
+        <div class="slide slide--3"></div>
+      </div>
+
+      <!-- Fondo B: video (archivo portada.mp4 en la misma carpeta) -->
+      <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true">
+        <source src="portada.mp4" type="video/mp4">
+      </video>
+
       <div class="contenedor hero__interior">
         <p class="etiqueta">Vehículos livianos · Santiago de Chile</p>
         <h1>Frenos, suspensión y dirección en manos expertas</h1>
@@ -45,6 +60,9 @@
           <li><strong>Revisión gratis</strong> de frenos</li>
         </ul>
       </div>
+
+      <!-- Puntos del carrusel (los crea script.js) -->
+      <div class="hero__puntos" id="puntos"></div>
     </section>
 
     <!-- SERVICIOS -->
@@ -129,8 +147,46 @@
       </div>
     </section>
 
+    <!-- MARCAS -->
+    <section class="seccion seccion--gris" id="marcas">
+      <div class="contenedor">
+        <h2>Marcas con las que trabajamos</h2>
+        <p class="seccion__intro">Trabajamos con repuestos de fabricantes reconocidos y reparamos los vehículos livianos más comunes en Chile.</p>
+
+        <div class="marcas-columnas">
+          <div>
+            <h3 class="marcas__titulo">Repuestos</h3>
+            <ul class="marcas">
+              <li>Bosch</li>
+              <li>Brembo</li>
+              <li>TRW</li>
+              <li>Monroe</li>
+              <li>KYB</li>
+              <li>Sachs</li>
+              <li>ATE</li>
+              <li>Lemförder</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="marcas__titulo">Vehículos que atendemos</h3>
+            <ul class="marcas">
+              <li>Chevrolet</li>
+              <li>Suzuki</li>
+              <li>Hyundai</li>
+              <li>Kia</li>
+              <li>Toyota</li>
+              <li>Nissan</li>
+              <li>Mazda</li>
+              <li>Peugeot</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PRECIOS -->
-    <section class="seccion seccion--gris" id="precios">
+    <section class="seccion" id="precios">
       <div class="contenedor">
         <h2>Precios referenciales</h2>
         <p class="seccion__intro">Valores de ejemplo en pesos chilenos, IVA incluido, solo mano de obra. Varían según marca y modelo.</p>
@@ -158,7 +214,7 @@
     </section>
 
     <!-- PREGUNTAS FRECUENTES -->
-    <section class="seccion" id="faq">
+    <section class="seccion seccion--gris" id="faq">
       <div class="contenedor contenedor--angosto">
         <h2>Preguntas frecuentes</h2>
 
@@ -226,6 +282,11 @@
           <label>Comentarios
             <textarea name="comentarios" rows="3"></textarea>
           </label>
+          <div class="trampa" aria-hidden="true">
+            <label>No rellenar este campo
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
           <button type="submit" class="boton">Enviar solicitud</button>
           <p class="mensaje" id="mensaje" role="status"></p>
         </form>
