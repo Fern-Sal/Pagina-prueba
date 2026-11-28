@@ -74,6 +74,9 @@ formulario.addEventListener("submit", async (evento) => {
     } else if (respuesta.status === 422) {
       mensaje.textContent = "Revisa los datos: " + Object.values(resultado.errores).join(" ");
       mensaje.className = "mensaje error";
+    } else if (respuesta.status === 403) {
+      mensaje.textContent = "No pudimos verificar que eres una persona. Recarga la página e inténtalo de nuevo.";
+      mensaje.className = "mensaje error";
     } else {
       throw new Error("Respuesta inesperada");
     }
@@ -84,6 +87,7 @@ formulario.addEventListener("submit", async (evento) => {
   } finally {
     botonEnviar.disabled = false;
     botonEnviar.textContent = "Enviar solicitud";
+    if (window.turnstile) turnstile.reset();
   }
 });
 
